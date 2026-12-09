@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.todone_purple.twa",
+        "sha256_cert_fingerprints": ["A4:0A:9B:5B:FC:51:F1:F0:58:AC:33:A6:05:1B:AB:3F:75:4B:A0:54:6D:C4:A8:B2:18:3D:DB:6D:03:BB:46:9B"]
+      }
+    }]
