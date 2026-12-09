@@ -125,28 +125,28 @@ function fillTasksArray() {
 
     for (let task of tasksArray) {
         let content = `
-        <div class="flex justify-between items-center border-b border-primary/20 pb-4 last:border-b-0">
-             <div class="flex flex-col gap-2">
-                 <div class="flex items-center gap-3">
-                       <input type="checkbox"  ${task.isDone ? "checked" : ""} onchange =" toggleTaskDone(${index},this.checked)" class="w-5 h-5 rounded-sm accent-primary border-primary">
-                       <p class="text-2xl ${titleColor} ${task.isDone ? "line-through opacity-60" : ""}" dir="auto" >${task.title}   </p>
+                <div class="flex justify-between items-start gap-3 border-b border-primary/20 pb-4 last:border-b-0 min-w-0">
+                    <div class="flex flex-col gap-2 min-w-0 flex-1">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <input type="checkbox" ${task.isDone ? "checked" : ""} onchange="toggleTaskDone(${index},this.checked)" class="w-5 h-5 shrink-0 rounded-sm accent-primary border-primary">
+                            <p class="text-base  md:text-xl min-w-0 flex-1 wrap-anywhere ${titleColor} ${task.isDone ? "line-through opacity-60" : ""}" dir="auto ">${task.title}</p>
+                        </div>
+                        <div>
+                            <p class="text-zinc-400">${task.date}</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center gap-3 shrink-0">
+                        <button class="cursor-pointer hover:scale-125 transition-all duration-500"
+                            type="button" onclick="editTask(${index})">
+                            <i class="fa-regular fa-pen-to-square text-primary"></i>
+                        </button>
+                        <button class="cursor-pointer hover:scale-125 transition-all duration-500"
+                            type="button" onclick="deleteTask(${index})">
+                            <i class="fa-solid fa-trash-can text-primary"></i>
+                        </button>
+                    </div>
                 </div>
-                 <div>
-                    <p class="text-zinc-400">${task.date}</p>
-                 </div>
-            </div>
-             <div class="flex gap-3">
-                 <button class="cursor-pointer hover:scale-125 transition-all duration-500"
-                     type="button" onclick="editTask(${index})">
-                       <i class="fa-regular fa-pen-to-square text-primary"></i>
-                 </button>
-                 <button class="cursor-pointer hover:scale-125 transition-all duration-500"
-                    type="button" onclick="deleteTask(${index})">
-                       <i class="fa-solid fa-trash-can text-primary"></i>
-                 </button>
-            </div>
-        </div>
-        `;
+`;
         tasks.innerHTML += content;
         index++;
     }
