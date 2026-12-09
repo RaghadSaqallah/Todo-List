@@ -98,10 +98,11 @@ function applyTheme(dark) {
 
 themeBtn.addEventListener("click", () => {
     applyTheme(!isDark);
-    if (localStorage.getItem("theme") === "dark") {
-        applyTheme(true);
-    }
 });
+
+if (localStorage.getItem("theme") === "dark") {
+    applyTheme(true);
+}
 
 // عرض المهام
 function fillTasksArray() {
