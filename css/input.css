@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #9265da;
+    --color-text: #2b2638;
+    --font-sans: "Alyamama", sans-serif;
+}
+
+@font-face {
+    font-family: "Alyamama";
+    src: url(../fonts/Alyamama-Medium.ttf);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}

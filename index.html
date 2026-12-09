@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <title>Todo List</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#9265da">
+    <link rel="icon" href="icons/icon-192.png">
+</head>
+
+<body class="min-h-screen bg-[#e1cfff] font-sans">
+    <!-- #e1cfff -->
+    <main>
+        <div
+            class="flex flex-col items-center justify-center  max-w-4xl mx-auto mt-7 py-7 px-3 gap-3 bg-white rounded-md">
+            <!-- start header -->
+            <header class=" w-full  flex flex-col items-center justify-center gap-6">
+
+                <div>
+                    <p class="text-2xl font-semibold text-[#5b3a96] text-shadow-[0_4px_10px_rgba(146,101,218,0.28)]">
+                        TODO
+                        LIST</p>
+                </div>
+
+
+                <div class="flex justify-end items-center  gap-4 w-full">
+                    <button
+                        class="bg-primary text-white w-10 h-10 rounded-sm cursor-pointer hover:bg-[#8d5bde] transition-all duration-500 flex justify-center items-center"
+                        id="them-btn" type="button">
+                        <i class="fa-regular fa-moon text-white"></i> </button>
+                </div>
+
+            </header>
+            <!-- end header -->
+
+
+            <!-- start tasks section -->
+            <section class="  w-full py-5  flex flex-col gap-4" id="tasks">
+
+
+            </section>
+            <!-- end tasks section -->
+
+            <!-- start add task section -->
+            <section class="w-full flex justify-center items-center gap-3">
+                <input type="text" id="new-task" placeholder="Add a new task"
+                    class="w-full h-10 rounded-sm border-2 border-primary px-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                <button
+                    class="bg-primary text-white w-13 h-10 rounded-sm hover:bg-[#8d5bde] transition-all duration-500 cursor-pointer flex justify-center items-center"
+                    id="add-btn" type="button">
+                    <i class="fa-solid fa-plus" style=></i>
+
+                </button>
+            </section>
+            <!-- end add task section -->
+
+        </div>
+    </main>
+
+
+
+    <!-- Confirm Delete Modal -->
+    <div id="delete-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs px-4">
+        <div class="w-full max-w-sm rounded-md bg-white p-6 shadow-xl border border-primary/20 text-center">
+            <!-- Icon -->
+            <div
+                class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary">
+                <i class="fa-solid fa-trash-can text-lg"></i>
+            </div>
+
+            <!-- Title & Message -->
+            <h3 class="text-2xl font-semibold text-primary">Confirm Delete</h3>
+            <p class="mt-2 text-xl text-[#231f2e]/80">
+                are you sure you want to delete this task?
+            </p>
+
+            <!-- Buttons -->
+            <div class="mt-6 flex items-center justify-center gap-3">
+                <button id="cancel-delete-btn" type="button"
+                    class="flex-1 h-10 rounded-sm border border-primary/40 text-[#5b3a96] font-medium hover:bg-primary/10 transition cursor-pointer">
+                    Cancel
+                </button>
+
+                <button id="confirm-delete-btn" type="button"
+                    class="flex-1 h-10 rounded-sm bg-primary text-white font-medium hover:bg-[#8d5bde] transition cursor-pointer">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs px-4">
+        <div class="w-full max-w-sm rounded-md bg-white p-6 shadow-xl border border-primary/20">
+            <!-- Icon & Title -->
+            <div class="flex items-center justify-between gap-3 mb-4">
+
+                <h3 class="text-lg font-semibold text-primary">Edit Task</h3>
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-primary">
+                    <i class="fa-regular fa-pen-to-square"></i>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <input id="edit-task-input" type="text" dir="auto"
+                class="w-full h-10 rounded-sm border-2 border-primary px-3 text-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+
+            <!-- Buttons -->
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button id="cancel-edit-btn" type="button"
+                    class="px-4 h-10 rounded-sm border border-primary/40 text-primary font-medium hover:bg-primary/10 transition cursor-pointer">
+                    Cancel
+                </button>
+
+                <button id="save-edit-btn" type="button"
+                    class="px-4 h-10 rounded-sm bg-primary text-white font-medium hover:bg-[#8d5bde] transition cursor-pointer flex items-center justify-center gap-2">
+                    <span>Save</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
