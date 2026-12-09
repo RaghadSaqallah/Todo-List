@@ -48,6 +48,7 @@ readLocalStorage();
 // Dark Theme
 function applyTheme(dark) {
     isDark = dark;
+    localStorage.setItem("theme", dark ? "dark" : "light");   // السطر الجديد
 
     // خلفية الصفحة
     document.body.classList.toggle("bg-[#e1cfff]", !dark);
@@ -97,6 +98,9 @@ function applyTheme(dark) {
 
 themeBtn.addEventListener("click", () => {
     applyTheme(!isDark);
+    if (localStorage.getItem("theme") === "dark") {
+        applyTheme(true);
+    }
 });
 
 // عرض المهام

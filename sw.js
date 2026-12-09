@@ -1,4 +1,4 @@
-const CACHE = "todo-v6";
+const CACHE = "todo-v7";
 const FILES = [
     "./",
     "./manifest.json",
